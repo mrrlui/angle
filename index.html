@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AngleLab — Interactive Geometry for Grade 7</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">∠</span>
+        <div>
+          <h1>AngleLab</h1>
+          <p class="brand-subtitle">Interactive Angle Facts &amp; Proofs · Grade 7</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="teacherModeBtn" class="btn btn-toggle" type="button" aria-pressed="false" title="Enlarge text and hide student hints for classroom projection">
+          <span class="dot" aria-hidden="true"></span>
+          Teacher Mode
+        </button>
+      </div>
+    </div>
+
+    <nav class="topic-nav" aria-label="Geometry Topics" role="tablist">
+      <button class="nav-tab active" role="tab" aria-selected="true" data-tab="home" id="tab-home">
+        Home &amp; Glossary
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="triangle" id="tab-triangle">
+        1. Triangle Sum (180°)
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="straight" id="tab-straight">
+        2. Straight Line (180°)
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="point" id="tab-point">
+        3. Angles at a Point (360°)
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="vertopp" id="tab-vertopp">
+        4. Vertically Opposite
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="nonparallel" id="tab-nonparallel">
+        5. Non-Parallel Lines
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="parallel" id="tab-parallel">
+        6. Parallel Lines
+      </button>
+      <button class="nav-tab nav-tab-quiz" role="tab" aria-selected="false" data-tab="quiz" id="tab-quiz">
+        Quiz Check
+      </button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- HOME / OVERVIEW VIEW -->
+    <section id="view-home" class="view-section active" aria-labelledby="tab-home">
+      <div class="home-hero">
+        <h2>Explore <em>Why</em> Angle Rules Are True</h2>
+        <p>
+          In geometry, every angle calculation needs a <strong>reason</strong>. Drag points, rotate lines,
+          and play animated proofs to see why each rule always works — and what happens when lines are
+          <em>not</em> parallel.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" type="button" data-jump="triangle">Start Topic 1: Triangle Sum →</button>
+          <button class="btn btn-secondary" type="button" data-jump="quiz">Try Quiz Check</button>
+        </div>
+      </div>
+
+      <section class="glossary-section" aria-label="Angle Reasons Glossary">
+        <h3>Angle Reasons Glossary (Grade 7 Reference)</h3>
+        <div class="glossary-grid">
+          <article class="glossary-card border-blue">
+            <div class="card-badge badge-blue">Topic 1</div>
+            <h4>Angle sum of a triangle = 180°</h4>
+            <p class="reason-quote">“The interior angles of any triangle add up to 180°.”</p>
+            <p class="card-note student-hint">If you tear off all three corners and place them side by side, they form a straight line.</p>
+            <button class="btn-link" type="button" data-jump="triangle">Open interactive diagram →</button>
+          </article>
+
+          <article class="glossary-card border-teal">
+            <div class="card-badge badge-teal">Topic 2</div>
+            <h4>Adjacent angles on a straight line = 180°</h4>
+            <p class="reason-quote">“Adjacent angles on a straight line add up to 180°.”</p>
+            <p class="card-note student-hint">A straight line is a half-turn (180°), no matter how many rays split it.</p>
+            <button class="btn-link" type="button" data-jump="straight">Open interactive diagram →</button>
+          </article>
+
+          <article class="glossary-card border-amber">
+            <div class="card-badge badge-amber">Topic 3</div>
+            <h4>Angles at a point = 360°</h4>
+            <p class="reason-quote">“Angles around a point add up to 360°.”</p>
+            <p class="card-note student-hint">Going all the way around a point makes one full turn (360°).</p>
+            <button class="btn-link" type="button" data-jump="point">Open interactive diagram →</button>
+          </article>
+
+          <article class="glossary-card border-purple">
+            <div class="card-badge badge-purple">Topic 4</div>
+            <h4>Vertically opposite angles are equal</h4>
+            <p class="reason-quote">“Vertically opposite angles are equal.”</p>
+            <p class="card-note student-hint">When two straight lines cross, opposite angles share the same straight-line partner.</p>
+            <button class="btn-link" type="button" data-jump="vertopp">Open interactive diagram →</button>
+          </article>
+
+          <article class="glossary-card border-blue">
+            <div class="card-badge badge-blue">Topics 5 &amp; 6 · Blue</div>
+            <h4>Corresponding angles (Parallel lines)</h4>
+            <p class="reason-quote">“Corresponding angles are equal because the lines are parallel.”</p>
+            <p class="card-note student-hint">Look for the <strong>F-shape</strong>. They sit in matching corners — only equal when the lines are parallel!</p>
+            <button class="btn-link" type="button" data-jump="parallel">Open interactive diagram →</button>
+          </article>
+
+          <article class="glossary-card border-green">
+            <div class="card-badge badge-green">Topics 5 &amp; 6 · Green</div>
+            <h4>Alternate angles (Parallel lines)</h4>
+            <p class="reason-quote">“Alternate angles are equal because the lines are parallel.”</p>
+            <p class="card-note student-hint">Look for the <strong>Z-shape</strong>. Opposite sides of the transversal, between the parallel lines.</p>
+            <button class="btn-link" type="button" data-jump="parallel">Open interactive diagram →</button>
+          </article>
+
+          <article class="glossary-card border-orange">
+            <div class="card-badge badge-orange">Topics 5 &amp; 6 · Orange</div>
+            <h4>Co-interior angles (Parallel lines)</h4>
+            <p class="reason-quote">“Co-interior (interior on the same side) angles add to 180° because the lines are parallel.”</p>
+            <p class="card-note student-hint">Look for the <strong>C-shape</strong> or <strong>U-shape</strong>. Same side of the transversal, inside the parallel lines.</p>
+            <button class="btn-link" type="button" data-jump="nonparallel">Compare non-parallel vs parallel →</button>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- INTERACTIVE TOPIC WORKSPACE -->
+    <section id="view-topic" class="view-section" aria-live="polite">
+      <div class="workspace-header">
+        <div>
+          <h2 id="topicTitle">Topic Title</h2>
+          <p id="topicSubtitle" class="topic-subtitle student-hint">Drag the handles to explore.</p>
+        </div>
+        <div class="toolbar" role="toolbar" aria-label="Diagram Controls">
+          <button id="btnPlayProof" class="btn btn-primary" type="button">▶ Play Proof</button>
+          <button id="btnRandomize" class="btn btn-secondary" type="button">↻ Randomize</button>
+          <button id="btnReset" class="btn btn-secondary" type="button">↺ Reset</button>
+          <button id="btnToggleReasoning" class="btn btn-toggle active" type="button" aria-pressed="true">
+            Show Reasoning
+          </button>
+        </div>
+      </div>
+
+      <!-- Topic-specific extra controls (proof selector, add ray, angle pair selector, slider) -->
+      <div id="topicControls" class="topic-controls" aria-label="Topic Options"></div>
+
+      <div class="workspace-grid">
+        <div class="canvas-card">
+          <svg id="stageSvg" class="stage-svg" viewBox="0 0 800 520" role="img" aria-label="Interactive geometry diagram"></svg>
+          <div id="proofBanner" class="proof-banner hidden" role="status" aria-live="polite"></div>
+        </div>
+
+        <aside id="reasoningPanel" class="reasoning-panel" aria-label="Live Geometric Reasoning">
+          <div class="panel-header">
+            <h3>Live Reasoning</h3>
+            <span id="statusPill" class="status-pill">True</span>
+          </div>
+          <div id="liveReadouts" class="live-readouts"></div>
+          <div id="reasoningBody" class="reasoning-body"></div>
+          <div id="studentHintBox" class="hint-box student-hint"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- QUIZ / CHECK MODE VIEW -->
+    <section id="view-quiz" class="view-section" aria-labelledby="tab-quiz">
+      <div class="workspace-header">
+        <div>
+          <h2>Quick Check Quiz</h2>
+          <p class="topic-subtitle student-hint">Find the missing angle <strong>x</strong> or identify the correct geometric reason.</p>
+        </div>
+        <div class="toolbar">
+          <div class="quiz-score" id="quizScore">Score: 0 / 0</div>
+          <button id="btnNewQuestion" class="btn btn-primary" type="button">Next Question →</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="canvas-card">
+          <svg id="quizSvg" class="stage-svg" viewBox="0 0 800 520" role="img" aria-label="Quiz geometry diagram"></svg>
+        </div>
+
+        <aside class="reasoning-panel quiz-panel">
+          <div class="panel-header">
+            <h3 id="quizTypeBadge">Find x</h3>
+            <span id="quizTopicTag" class="status-pill">Topic</span>
+          </div>
+          <p id="quizPrompt" class="quiz-prompt"></p>
+          <div id="quizInputArea" class="quiz-input-area"></div>
+          <div id="quizFeedback" class="quiz-feedback hidden" role="status" aria-live="polite"></div>
+          <div id="quizSolution" class="quiz-solution hidden"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>AngleLab · Offline-ready static HTML/CSS/JS · Drag handles with mouse or touch</span>
+    <span class="color-legend">
+      <span class="legend-item"><i class="swatch sw-blue"></i>Corresponding</span>
+      <span class="legend-item"><i class="swatch sw-green"></i>Alternate</span>
+      <span class="legend-item"><i class="swatch sw-orange"></i>Co-interior</span>
+      <span class="legend-item"><i class="swatch sw-purple"></i>Vertically Opposite</span>
+    </span>
+  </footer>
+
+  <!-- Classic scripts with IIFE modules so file:// works without a local server -->
+  <script src="js/geom.js"></script>
+  <script src="js/topics/triangleSum.js"></script>
+  <script src="js/topics/straightLine.js"></script>
+  <script src="js/topics/pointAngles.js"></script>
+  <script src="js/topics/vertOpp.js"></script>
+  <script src="js/topics/nonParallel.js"></script>
+  <script src="js/topics/parallel.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
